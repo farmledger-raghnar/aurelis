@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aurelis · glass design options</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0b0d10; color: #e8ebef; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  header.page { padding: 28px 24px 8px; max-width: 1400px; margin: 0 auto; }
+  header.page h1 { margin: 0 0 6px; font-size: 1.6rem; }
+  header.page p { margin: 0; color: #9aa3ad; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 36px 28px; padding: 24px; max-width: 1400px; margin: 0 auto; }
+  .option h2 { font-size: 1.05rem; margin: 0 0 2px; }
+  .option .desc { color: #9aa3ad; font-size: 0.85rem; margin: 0 0 12px; min-height: 2.4em; }
+  .swatches { display: flex; gap: 6px; margin-bottom: 12px; }
+  .swatches i { width: 22px; height: 22px; border-radius: 6px; border: 1px solid rgba(255,255,255,.15); }
+
+  /* ---------- phone ---------- */
+  .phone {
+    position: relative; width: 330px; height: 690px; border-radius: 44px; overflow: hidden;
+    border: 8px solid #1b1e23; box-shadow: 0 24px 60px rgba(0,0,0,.55);
+    background: var(--bg); color: var(--text); font-size: 14px;
+  }
+  .phone .backdrop { position: absolute; inset: 0; background: var(--backdrop); }
+  .phone .screen { position: absolute; inset: 0; display: flex; flex-direction: column; }
+  .status { display: flex; justify-content: space-between; padding: 12px 22px 0; font-size: 12px; font-weight: 600; opacity: .85; }
+
+  .glass {
+    background: var(--glass); border: 1px solid var(--glass-line);
+    -webkit-backdrop-filter: blur(var(--blur)) saturate(160%); backdrop-filter: blur(var(--blur)) saturate(160%);
+    box-shadow: inset 0 1px 0 var(--glass-hi), 0 10px 30px var(--shadow);
+  }
+  .top { display: flex; justify-content: space-between; align-items: center; margin: 10px 14px 0; padding: 9px 12px; border-radius: 18px; }
+  .brand { display: flex; gap: 9px; align-items: center; }
+  .mark { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; }
+  .wordmark { font-weight: 700; letter-spacing: var(--track, .02em); font-family: var(--brand-font, inherit); font-size: 16px; }
+  .sub { font-size: 11px; color: var(--muted); }
+  .icons { display: flex; gap: 14px; color: var(--muted); font-size: 17px; }
+
+  .content { flex: 1; overflow: hidden; padding: 12px 14px 0; display: flex; flex-direction: column; gap: 10px; }
+  .hero { border-radius: 24px; padding: 16px; }
+  .label { font-size: 11.5px; color: var(--muted); }
+  .big { font-size: 30px; font-weight: 700; letter-spacing: -.01em; margin: 2px 0 12px; font-variant-numeric: tabular-nums; color: var(--hero-text, var(--text)); }
+  .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; }
+  .stats b { display: block; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  .stats small { font-size: 11px; }
+  .up { color: var(--up); } .down { color: var(--down); }
+  .bar { display: flex; gap: 2px; height: 7px; border-radius: 4px; overflow: hidden; margin-top: 14px; }
+  .bar span:nth-child(1) { background: var(--a1); width: 38%; }
+  .bar span:nth-child(2) { background: var(--a2); width: 42%; }
+  .bar span:nth-child(3) { background: var(--a3); width: 20%; }
+  .legend { display: flex; gap: 12px; margin-top: 7px; font-size: 10.5px; color: var(--muted); }
+  .legend i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; }
+
+  .chips { display: flex; gap: 6px; overflow: hidden; flex-shrink: 0; }
+  .content > * { flex-shrink: 0; }
+  .row .nums { white-space: nowrap; }
+  .chip { white-space: nowrap; padding: 6px 11px; border-radius: 999px; font-size: 11.5px; color: var(--muted); }
+  .chip.on { background: var(--chip-on); color: var(--chip-on-text); border-color: transparent; font-weight: 600; }
+
+  .row { display: flex; justify-content: space-between; gap: 10px; padding: 11px 13px; border-radius: 18px; background: var(--row, var(--glass)); }
+  .row .name { font-weight: 600; font-size: 13.5px; }
+  .row .meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .row .nums { text-align: right; }
+  .row .nums b { font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  .row .nums div { font-size: 11px; margin-top: 2px; }
+  .tag { font-size: 9.5px; font-weight: 700; padding: 2px 5px; border-radius: 5px; margin-left: 5px; background: var(--tag-bg); color: var(--tag-text); vertical-align: 1px; }
+
+  .fab { position: absolute; right: 18px; bottom: 92px; padding: 11px 17px; border-radius: 999px; font-weight: 600; font-size: 13px; background: var(--accent); color: var(--accent-text); box-shadow: 0 10px 26px var(--shadow); }
+  .tabs { position: absolute; left: 14px; right: 14px; bottom: 16px; display: flex; justify-content: space-around; padding: 7px; border-radius: 24px; }
+  .tab { display: flex; flex-direction: column; align-items: center; gap: 1px; font-size: 10.5px; color: var(--muted); padding: 5px 16px; border-radius: 16px; }
+  .tab span { font-size: 16px; }
+  .tab.on { color: var(--text); background: var(--tab-on); }
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>Aurelis: glass design options</h1>
+  <p>Six frosted-glass looks for the Portfolio screen. The numbers are samples. Pick one, or mix parts (e.g. "backdrop of 2 with the gold of 1").</p>
+</header>
+<div class="grid" id="grid"></div>
+
+<script>
+// Each option: name, description, CSS variables, logo mark SVG.
+const A = (fill, stroke) =>
+  `<svg viewBox="0 0 32 32" width="20" height="20"><path d="M6 26 L16 5 L26 26" fill="none" stroke="${fill}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 18.5 Q16 14.5 21.5 18.5" fill="none" stroke="${stroke}" stroke-width="3" stroke-linecap="round"/></svg>`;
+
+const options = [
+  {
+    name: '1 · Aurum Night',
+    desc: 'Deep navy with soft gold and teal light behind clear glass. Gold says "Aurelis" (aurum = gold).',
+    sw: ['#0a1020', '#f2c86b', '#3fc5a8', '#ffffff'],
+    mark: A('#1a1203', '#1a1203'), markBg: 'linear-gradient(135deg,#ffe3a1,#e0a93a)',
+    v: {
+      bg: '#0a1020',
+      backdrop: 'radial-gradient(60% 40% at 15% 10%, rgba(242,200,107,.55), transparent 70%), radial-gradient(55% 45% at 95% 45%, rgba(63,197,168,.45), transparent 70%), radial-gradient(60% 40% at 20% 95%, rgba(90,110,255,.35), transparent 70%), #0a1020',
+      glass: 'rgba(255,255,255,.08)', 'glass-line': 'rgba(255,255,255,.16)', 'glass-hi': 'rgba(255,255,255,.22)', blur: '22px', shadow: 'rgba(0,0,0,.35)',
+      text: '#f3f5f9', muted: '#aab3c5', up: '#56dcae', down: '#ff8a80',
+      accent: 'linear-gradient(135deg,#ffe3a1,#e0a93a)', 'accent-text': '#1a1203',
+      'chip-on': '#f2c86b', 'chip-on-text': '#1a1203', 'tab-on': 'rgba(242,200,107,.18)',
+      a1: '#5b9cff', a2: '#f2c86b', a3: '#3fc5a8', 'tag-bg': 'rgba(242,200,107,.2)', 'tag-text': '#f2c86b',
+      'brand-font': 'Georgia, "Times New Roman", serif', track: '.06em',
+    },
+  },
+  {
+    name: '2 · Pearl Daylight',
+    desc: 'Light mode. White frosted glass over pastel peach, lilac and mint. Calm, and easy to read in sunlight.',
+    sw: ['#f4f1ee', '#ffffff', '#7c5cff', '#1d2433'],
+    mark: A('#ffffff', '#ffffff'), markBg: 'linear-gradient(135deg,#8f7bff,#5b3df5)',
+    v: {
+      bg: '#f4f1ee',
+      backdrop: 'radial-gradient(55% 40% at 10% 5%, #ffd9c2, transparent 70%), radial-gradient(55% 45% at 100% 35%, #d9ccff, transparent 70%), radial-gradient(60% 45% at 30% 100%, #c8f1e1, transparent 70%), #f4f1ee',
+      glass: 'rgba(255,255,255,.55)', 'glass-line': 'rgba(255,255,255,.9)', 'glass-hi': 'rgba(255,255,255,1)', blur: '20px', shadow: 'rgba(60,50,90,.12)',
+      text: '#1d2433', muted: '#5d6577', up: '#0f8a5f', down: '#c8352b',
+      accent: '#5b3df5', 'accent-text': '#ffffff',
+      'chip-on': '#1d2433', 'chip-on-text': '#ffffff', 'tab-on': 'rgba(255,255,255,.85)',
+      a1: '#3d7bf0', a2: '#e0892f', a3: '#8f6bff', 'tag-bg': '#fff0d6', 'tag-text': '#9a5b00',
+    },
+  },
+  {
+    name: '3 · Obsidian Ember',
+    desc: 'Near-black smoked glass with a warm amber glow. Dramatic and premium, like a luxury watch face.',
+    sw: ['#070606', '#ff9d3c', '#2a2420', '#f6efe8'],
+    mark: A('#ff9d3c', '#ffd3a1'), markBg: '#1c1612',
+    v: {
+      bg: '#070606',
+      backdrop: 'radial-gradient(70% 45% at 85% 0%, rgba(255,140,40,.45), transparent 70%), radial-gradient(50% 35% at 0% 70%, rgba(200,60,30,.3), transparent 70%), #070606',
+      glass: 'rgba(30,24,20,.55)', 'glass-line': 'rgba(255,190,130,.16)', 'glass-hi': 'rgba(255,200,150,.12)', blur: '18px', shadow: 'rgba(0,0,0,.6)',
+      text: '#f6efe8', muted: '#b3a598', up: '#7ad69a', down: '#ff7a6b',
+      accent: '#ff9d3c', 'accent-text': '#1b0f04',
+      'chip-on': '#f6efe8', 'chip-on-text': '#120c08', 'tab-on': 'rgba(255,157,60,.16)',
+      a1: '#6aa8ff', a2: '#ff9d3c', a3: '#c792ff', 'tag-bg': 'rgba(255,157,60,.2)', 'tag-text': '#ffb46b',
+      'hero-text': '#ffe2c2',
+    },
+  },
+  {
+    name: '4 · Emerald Vault',
+    desc: 'Deep green backdrop (the colour of money) with mint glass and champagne gold accents.',
+    sw: ['#04231c', '#9ff0cf', '#e9d29a', '#effaf5'],
+    mark: A('#04231c', '#04231c'), markBg: 'linear-gradient(135deg,#bff7df,#5fd1a5)',
+    v: {
+      bg: '#04231c',
+      backdrop: 'radial-gradient(60% 40% at 90% 5%, rgba(95,209,165,.5), transparent 70%), radial-gradient(60% 45% at 0% 60%, rgba(233,210,154,.28), transparent 70%), radial-gradient(60% 40% at 80% 100%, rgba(20,120,110,.5), transparent 70%), #04231c',
+      glass: 'rgba(190,255,225,.08)', 'glass-line': 'rgba(190,255,225,.2)', 'glass-hi': 'rgba(220,255,240,.25)', blur: '22px', shadow: 'rgba(0,20,15,.45)',
+      text: '#effaf5', muted: '#a6c9bc', up: '#8ff0b5', down: '#ff9a8c',
+      accent: '#e9d29a', 'accent-text': '#1d1806',
+      'chip-on': '#9ff0cf', 'chip-on-text': '#04231c', 'tab-on': 'rgba(159,240,207,.16)',
+      a1: '#7fb6ff', a2: '#e9d29a', a3: '#c3a6ff', 'tag-bg': 'rgba(233,210,154,.2)', 'tag-text': '#f0dca8',
+    },
+  },
+  {
+    name: '5 · Violet Dusk',
+    desc: 'Sunset purple-to-pink gradient behind crisp clear glass. The most colourful and modern.',
+    sw: ['#1a0f33', '#ff7eb6', '#8a6bff', '#ffffff'],
+    mark: A('#ffffff', '#ffd6ea'), markBg: 'linear-gradient(135deg,#ff7eb6,#8a6bff)',
+    v: {
+      bg: '#1a0f33',
+      backdrop: 'linear-gradient(160deg, #2b1466 0%, #5a1f7a 45%, #a3346f 80%, #e0605f 110%)',
+      glass: 'rgba(255,255,255,.12)', 'glass-line': 'rgba(255,255,255,.24)', 'glass-hi': 'rgba(255,255,255,.35)', blur: '24px', shadow: 'rgba(20,0,40,.35)',
+      text: '#ffffff', muted: '#dccbe9', up: '#7dffc4', down: '#ffb3ad',
+      accent: '#ffffff', 'accent-text': '#3a1670',
+      'chip-on': '#ffffff', 'chip-on-text': '#3a1670', 'tab-on': 'rgba(255,255,255,.2)',
+      a1: '#7fc8ff', a2: '#ffd166', a3: '#ff9ed2', 'tag-bg': 'rgba(255,255,255,.22)', 'tag-text': '#ffe08a',
+    },
+  },
+  {
+    name: '6 · Graphite Frost',
+    desc: 'Quiet charcoal with silver frosted glass. Green and red only where money moves. The most minimal.',
+    sw: ['#16181c', '#c9ced6', '#2b2f36', '#f2f4f7'],
+    mark: A('#16181c', '#16181c'), markBg: 'linear-gradient(135deg,#f2f4f7,#a9b0bb)',
+    v: {
+      bg: '#16181c',
+      backdrop: 'radial-gradient(60% 40% at 80% 0%, rgba(200,210,225,.22), transparent 70%), radial-gradient(60% 40% at 10% 85%, rgba(140,150,170,.18), transparent 70%), #16181c',
+      glass: 'rgba(255,255,255,.06)', 'glass-line': 'rgba(255,255,255,.12)', 'glass-hi': 'rgba(255,255,255,.16)', blur: '16px', shadow: 'rgba(0,0,0,.4)',
+      text: '#f2f4f7', muted: '#a1a8b3', up: '#5fd68f', down: '#ff7d73',
+      accent: '#f2f4f7', 'accent-text': '#16181c',
+      'chip-on': '#f2f4f7', 'chip-on-text': '#16181c', 'tab-on': 'rgba(255,255,255,.1)',
+      a1: '#7ea6e0', a2: '#d4b06a', a3: '#a990d6', 'tag-bg': 'rgba(255,255,255,.12)', 'tag-text': '#e6d3a3',
+    },
+  },
+];
+
+const rows = [
+  ['Nippon India ETF Nifty 50 BeES', 'NIFTYBEES · 300 × ₹265 · Zerodha', '₹86,370', '+₹6,870 (+8.64%)', 'up', '+0.45%', 'up', ''],
+  ['Reliance Industries', 'RELIANCE · 30 × ₹1,333 · Angel One, Zerodha', '₹41,562', '+₹1,562 (+3.91%)', 'up', '+0.97%', 'up', ''],
+  ['Parag Parikh Flexi Cap', 'MF · 410.5 × ₹82.10 · Groww', '₹40,001', '+₹6,299 (+18.69%)', 'up', '−0.35%', 'down', ''],
+  ['Tata Motors', 'TATAMOTORS · 50 × ₹720 · Groww', '₹34,410', '−₹2,346 (−6.52%)', 'down', '−1.90%', 'down', 'MTF'],
+];
+
+const phone = (o) => `
+  <div class="phone" style="${Object.entries(o.v).map(([k, v]) => `--${k}:${v}`).join(';')}">
+    <div class="backdrop"></div>
+    <div class="screen">
+      <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="top glass">
+        <div class="brand">
+          <div class="mark" style="background:${o.markBg}">${o.mark}</div>
+          <div><div class="wordmark">Aurelis</div><div class="sub">Prices 2 min ago</div></div>
+        </div>
+        <div class="icons"><span>↻</span><span>⋮</span></div>
+      </div>
+      <div class="content">
+        <div class="hero glass">
+          <div class="label">Current value</div>
+          <div class="big">₹2,02,343</div>
+          <div class="stats">
+            <div><span class="label">Today</span><b class="up">+₹1,284</b><small class="up">+0.64%</small></div>
+            <div><span class="label">Total P&amp;L</span><b class="up">+₹12,385</b><small class="up">+6.55%</small></div>
+            <div><span class="label">Invested</span><b>₹1,89,958</b><small class="label">6 holdings</small></div>
+          </div>
+          <div class="bar"><span></span><span></span><span></span></div>
+          <div class="legend"><span><i style="background:var(--a1)"></i>Stocks 38%</span><span><i style="background:var(--a2)"></i>ETFs 42%</span><span><i style="background:var(--a3)"></i>Funds 20%</span></div>
+        </div>
+        <div class="chips"><span class="chip on">All brokers</span><span class="chip glass">Angel One</span><span class="chip glass">Groww</span><span class="chip glass">Zerodha</span></div>
+        ${rows.map((r) => `
+        <div class="row glass">
+          <div><div class="name">${r[0]}${r[7] ? `<span class="tag">${r[7]}</span>` : ''}</div><div class="meta">${r[1]}</div></div>
+          <div class="nums"><b>${r[2]}</b><div class="${r[4]}">${r[3]}</div><div class="${r[6]}">${r[5]}</div></div>
+        </div>`).join('')}
+      </div>
+      <div class="fab">+ Add holding</div>
+      <div class="tabs glass">
+        <div class="tab on"><span>◔</span>Portfolio</div><div class="tab"><span>☆</span>Watchlist</div><div class="tab"><span>∿</span>History</div>
+      </div>
+    </div>
+  </div>`;
+
+document.getElementById('grid').innerHTML = options
+  .map((o) => `
+    <section class="option">
+      <h2>${o.name}</h2>
+      <p class="desc">${o.desc}</p>
+      <div class="swatches">${o.sw.map((c) => `<i style="background:${c}"></i>`).join('')}</div>
+      ${phone(o)}
+    </section>`)
+  .join('');
+</script>
+</body>
+</html>

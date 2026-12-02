@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aurelis · logo options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0b0d10; color: #e8ebef; font-family: Manrope, system-ui, sans-serif; }
+  header.page { padding: 28px 24px 4px; max-width: 1400px; margin: 0 auto; }
+  header.page h1 { margin: 0 0 6px; font-size: 1.6rem; font-family: Cinzel, serif; letter-spacing: .04em; }
+  header.page p { margin: 0; color: #9aa3ad; max-width: 780px; line-height: 1.5; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 26px; padding: 24px; max-width: 1400px; margin: 0 auto; }
+  .opt { background: #12161c; border: 1px solid #222a33; border-radius: 22px; padding: 18px; }
+  .opt h2 { margin: 0; font-size: 1.05rem; }
+  .opt .why { color: #9aa3ad; font-size: .85rem; margin: 4px 0 14px; line-height: 1.45; min-height: 3.6em; }
+
+  /* big icon on the app's own backdrop */
+  .stage {
+    border-radius: 18px; padding: 26px 0 20px; display: flex; flex-direction: column; align-items: center; gap: 14px;
+    background: radial-gradient(60% 60% at 15% 0%, rgba(242,200,107,.35), transparent 70%),
+                radial-gradient(60% 60% at 100% 100%, rgba(63,197,168,.28), transparent 70%), #0a1020;
+  }
+  .stage svg.icon { width: 132px; height: 132px; filter: drop-shadow(0 14px 26px rgba(0,0,0,.5)); }
+  .lockup { display: flex; align-items: center; gap: 10px; }
+  .lockup svg { width: 34px; height: 34px; }
+  .lockup span { font-family: Cinzel, serif; font-weight: 600; font-size: 22px; letter-spacing: .1em; color: #f6e7c4; }
+
+  /* sizes row: home screen, tab icon, light background */
+  .sizes { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-top: 14px; }
+  .home { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 11px; color: #cfd6de;
+          background: linear-gradient(160deg,#3a4a6b,#1f2a40); border-radius: 14px; padding: 12px 14px 8px; }
+  .home svg { width: 56px; height: 56px; }
+  .small { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: #8a949f; }
+  .small svg { width: 24px; height: 24px; }
+  .small.s16 svg { width: 16px; height: 16px; }
+  .light { background: #f4f1ea; border-radius: 14px; padding: 10px 12px; display: flex; align-items: center; gap: 8px; }
+  .light svg { width: 30px; height: 30px; }
+  .light span { font-family: Cinzel, serif; font-weight: 700; letter-spacing: .1em; color: #1f1a10; font-size: 15px; }
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>Aurelis: logo options</h1>
+  <p>Eight logo ideas, all in the Aurum Night gold and navy, with the name set in Cinzel. Each one is shown large, next to the name, on a phone home screen, at browser-tab size (24px and 16px), and on a light background. A good app logo still reads at 16px.</p>
+</header>
+<div class="grid" id="grid"></div>
+
+<!-- Shared gradients, referenced by every logo -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="96" y1="96" x2="416" y2="416">
+      <stop offset="0" stop-color="#fff0c2" /><stop offset=".45" stop-color="#f2c86b" /><stop offset="1" stop-color="#c98f2a" />
+    </linearGradient>
+    <linearGradient id="goldV" gradientUnits="userSpaceOnUse" x1="0" y1="96" x2="0" y2="416">
+      <stop offset="0" stop-color="#ffe7a8" /><stop offset="1" stop-color="#d49b35" />
+    </linearGradient>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b2a4a" /><stop offset="1" stop-color="#0a1020" />
+    </linearGradient>
+    <linearGradient id="teal" gradientUnits="userSpaceOnUse" x1="120" y1="420" x2="420" y2="120">
+      <stop offset="0" stop-color="#2aa58a" /><stop offset="1" stop-color="#6ff0cf" />
+    </linearGradient>
+    <radialGradient id="glow" cx=".3" cy=".2" r=".9">
+      <stop offset="0" stop-color="#2a3d66" /><stop offset="1" stop-color="#0a1020" />
+    </radialGradient>
+  </defs>
+</svg>
+
+<script>
+// Each logo is drawn on a 512×512 grid. `tile` = the rounded app-icon square.
+const tile = (inner, bg = 'url(#glow)') => `
+  <rect width="512" height="512" rx="116" fill="${bg}"/>
+  <rect x="3" y="3" width="506" height="506" rx="113" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="6"/>
+  ${inner}`;
+
+const logos = [
+  {
+    name: '1 · Golden Ascent',
+    why: 'A tall Roman "A" whose crossbar becomes a rising trend line with an arrow. It says money growing, in one mark.',
+    svg: tile(`
+      <path d="M128 404 L256 104 L384 404" fill="none" stroke="url(#gold)" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M150 318 L222 268 L270 296 L360 222" fill="none" stroke="url(#teal)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M322 214 L370 214 L370 262" fill="none" stroke="url(#teal)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>`),
+  },
+  {
+    name: '2 · Laurel Crest',
+    why: 'An "A" framed by a Roman laurel wreath. "Aurelis" sounds like Marcus Aurelius, and laurels mean victory. Classic and prestigious.',
+    svg: tile(`
+      <g fill="url(#gold)">
+        ${[0,1,2,3,4,5].map(i => { const a = 118 + i*20; const r = 176; const x = 256 + r*Math.cos(a*Math.PI/180); const y = 262 + r*Math.sin(a*Math.PI/180);
+          return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="32" ry="13" transform="rotate(${a+90+28} ${x.toFixed(1)} ${y.toFixed(1)})"/>`; }).join('')}
+        ${[0,1,2,3,4,5].map(i => { const a = 62 - i*20; const r = 176; const x = 256 + r*Math.cos(a*Math.PI/180); const y = 262 + r*Math.sin(a*Math.PI/180);
+          return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="32" ry="13" transform="rotate(${a+90-28} ${x.toFixed(1)} ${y.toFixed(1)})"/>`; }).join('')}
+      </g>
+      <path d="M190 360 L256 170 L322 360" fill="none" stroke="url(#gold)" stroke-width="34" stroke-linecap="square" stroke-linejoin="miter"/>
+      <path d="M214 296 L298 296" stroke="url(#gold)" stroke-width="26"/>
+      <path d="M170 362 L216 362 M296 362 L342 362" stroke="url(#gold)" stroke-width="18" stroke-linecap="round"/>`),
+  },
+  {
+    name: '3 · Aurum Coin',
+    why: 'A gold coin with a ridged rim and an "A" stamped in the middle. Instantly reads as money and wealth, even at tiny sizes.',
+    svg: tile(`
+      <circle cx="256" cy="256" r="178" fill="url(#gold)"/>
+      <circle cx="256" cy="256" r="178" fill="none" stroke="#a8721c" stroke-width="22" stroke-dasharray="6 10"/>
+      <circle cx="256" cy="256" r="140" fill="none" stroke="#b07a22" stroke-width="6" opacity=".7"/>
+      <path d="M190 350 L256 166 L322 350" fill="none" stroke="#5a3a08" stroke-width="34" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M214 286 L298 286" stroke="#5a3a08" stroke-width="26" stroke-linecap="round"/>
+      <path d="M196 140 Q256 112 316 140" fill="none" stroke="#fff6d8" stroke-width="10" stroke-linecap="round" opacity=".7"/>`),
+  },
+  {
+    name: '4 · Aureole',
+    why: 'A bright "A" rising under a golden halo (an aureole). It is like a sunrise: calm, premium, optimistic.',
+    svg: tile(`
+      <path d="M96 330 A160 160 0 0 1 416 330" fill="none" stroke="url(#gold)" stroke-width="26" stroke-linecap="round"/>
+      ${[-60,-30,0,30,60].map(a => { const r1 = 196, r2 = 232; const rad = (a-90)*Math.PI/180;
+        return `<line x1="${(256+r1*Math.cos(rad)).toFixed(1)}" y1="${(330+r1*Math.sin(rad)).toFixed(1)}" x2="${(256+r2*Math.cos(rad)).toFixed(1)}" y2="${(330+r2*Math.sin(rad)).toFixed(1)}" stroke="url(#gold)" stroke-width="18" stroke-linecap="round"/>`; }).join('')}
+      <path d="M176 404 L256 200 L336 404" fill="none" stroke="#fff4d6" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M206 336 L306 336" stroke="#fff4d6" stroke-width="26" stroke-linecap="round"/>
+      <line x1="112" y1="404" x2="400" y2="404" stroke="url(#gold)" stroke-width="14" stroke-linecap="round" opacity=".7"/>`),
+  },
+  {
+    name: '5 · Bar Monolith',
+    why: 'Three rising bars that together make an "A" shape, like a mountain or a growing portfolio. Modern and geometric.',
+    svg: tile(`
+      <rect x="120" y="282" width="72" height="130" rx="18" fill="url(#teal)"/>
+      <rect x="220" y="112" width="72" height="300" rx="18" fill="url(#gold)"/>
+      <rect x="320" y="212" width="72" height="200" rx="18" fill="url(#goldV)" opacity=".85"/>
+      <path d="M156 268 L256 98 L356 200" fill="none" stroke="#fff4d6" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>`),
+  },
+  {
+    name: '6 · Gold Ingot',
+    why: 'A faceted gold bar seen from the front, with an "A" cut into its face. Solid, safe and valuable.',
+    svg: tile(`
+      <path d="M136 356 L184 172 L328 172 L376 356 Z" fill="url(#gold)"/>
+      <path d="M136 356 L184 172 L210 172 L170 356 Z" fill="#fff3cc" opacity=".55"/>
+      <path d="M342 356 L302 172 L328 172 L376 356 Z" fill="#8f5f14" opacity=".45"/>
+      <path d="M136 356 L376 356 L376 384 L136 384 Z" fill="#a8721c"/>
+      <path d="M212 320 L256 208 L300 320" fill="none" stroke="#5a3a08" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M228 284 L284 284" stroke="#5a3a08" stroke-width="18" stroke-linecap="round"/>`),
+  },
+  {
+    name: '7 · Orbit Monogram',
+    why: 'An "A" inside a gold ring with a small teal planet orbiting it. Many holdings circling one view. Feels like a tech brand.',
+    svg: tile(`
+      <circle cx="256" cy="256" r="170" fill="none" stroke="url(#gold)" stroke-width="22"/>
+      <circle cx="392" cy="154" r="30" fill="url(#teal)" stroke="#0a1020" stroke-width="12"/>
+      <path d="M180 360 L256 156 L332 360" fill="none" stroke="url(#gold)" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M208 296 L304 296" stroke="url(#gold)" stroke-width="28" stroke-linecap="round"/>`),
+  },
+  {
+    name: '8 · Glass Facet',
+    why: 'A gold tile with a frosted glass shard across it and a navy "A" cut out. Matches the glass look of the app itself.',
+    svg: `
+      <rect width="512" height="512" rx="116" fill="url(#gold)"/>
+      <path d="M0 330 L512 150 L512 396 Q512 512 396 512 L116 512 Q0 512 0 396 Z" fill="rgba(255,255,255,.28)"/>
+      <path d="M0 330 L512 150" stroke="rgba(255,255,255,.75)" stroke-width="6"/>
+      <path d="M150 410 L256 120 L362 410" fill="none" stroke="#0f1a33" stroke-width="50" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M196 318 L316 318" stroke="#0f1a33" stroke-width="36" stroke-linecap="round"/>`,
+  },
+];
+
+const svg = (inner) => `<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+
+document.getElementById('grid').innerHTML = logos
+  .map((l) => `
+    <section class="opt">
+      <h2>${l.name}</h2>
+      <p class="why">${l.why}</p>
+      <div class="stage">
+        ${svg(l.svg).replace('<svg', '<svg class="icon"')}
+        <div class="lockup">${svg(l.svg)}<span>AURELIS</span></div>
+      </div>
+      <div class="sizes">
+        <div class="home">${svg(l.svg)}<span>Aurelis</span></div>
+        <div class="small">${svg(l.svg)}24px</div>
+        <div class="small s16">${svg(l.svg)}16px</div>
+        <div class="light">${svg(l.svg)}<span>AURELIS</span></div>
+      </div>
+    </section>`)
+  .join('');
+</script>
+</body>
+</html>

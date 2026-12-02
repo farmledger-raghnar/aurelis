@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aurelis · font options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link id="gf" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0b0d10; color: #e8ebef; font-family: system-ui, sans-serif; }
+  header.page { padding: 28px 24px 4px; max-width: 1400px; margin: 0 auto; }
+  header.page h1 { margin: 0 0 6px; font-size: 1.6rem; }
+  header.page p { margin: 0; color: #9aa3ad; max-width: 760px; line-height: 1.45; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 28px; padding: 24px; max-width: 1400px; margin: 0 auto; }
+  .opt h2 { margin: 0; font-size: 1.05rem; }
+  .opt .why { color: #9aa3ad; font-size: .85rem; margin: 4px 0 8px; min-height: 2.4em; line-height: 1.4; }
+  .checks { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .checks span { font-size: .72rem; padding: 3px 8px; border-radius: 999px; background: #1b2028; color: #b9c2cc; }
+  .checks .ok { background: #10301f; color: #7ee2a8; }
+  .checks .bad { background: #3a1517; color: #ff9a90; }
+
+  /* Card in the Aurum Night look */
+  .card {
+    position: relative; overflow: hidden; border-radius: 26px; padding: 18px; color: #f3f5f9;
+    background:
+      radial-gradient(60% 50% at 10% 0%, rgba(242,200,107,.45), transparent 70%),
+      radial-gradient(60% 50% at 100% 60%, rgba(63,197,168,.35), transparent 70%), #0a1020;
+  }
+  .glass { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); border-radius: 20px; backdrop-filter: blur(20px); box-shadow: inset 0 1px 0 rgba(255,255,255,.2); }
+  .brandbar { display: flex; align-items: center; gap: 10px; padding: 10px 12px; margin-bottom: 12px; }
+  .mark { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(135deg,#ffe3a1,#e0a93a); color: #1a1203; font-weight: 700; font-size: 18px; }
+  .word { font-size: 21px; }
+  .tag { font-size: 11px; color: #aab3c5; }
+  .hero { padding: 14px 16px; }
+  .lbl { font-size: 12px; color: #aab3c5; }
+  .big { font-size: 34px; font-weight: 700; margin: 2px 0 10px; font-variant-numeric: tabular-nums lining-nums; letter-spacing: -.01em; }
+  .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; font-variant-numeric: tabular-nums; }
+  .stats b { display: block; font-size: 14px; font-weight: 600; }
+  .up { color: #56dcae; } .down { color: #ff8a80; }
+  .list { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .row { display: flex; justify-content: space-between; padding: 10px 14px; font-variant-numeric: tabular-nums; }
+  .row .n { font-weight: 600; font-size: 14px; }
+  .row .m { font-size: 11.5px; color: #aab3c5; }
+  .row .v { text-align: right; font-size: 14px; font-weight: 600; }
+  .row .v div { font-size: 11.5px; font-weight: 500; }
+  .digits { margin-top: 10px; font-size: 13px; color: #aab3c5; font-variant-numeric: tabular-nums; line-height: 1.5; }
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>Aurelis: font options</h1>
+  <p>Eight pairings from Google Fonts: one font for the name "Aurelis" and one for the numbers and text. All are shown on the Aurum Night card so you only compare the fonts.
+  The tags under each name were checked live in this page: whether the font has its own <b>₹</b> sign, and whether its digits line up in columns (so ₹1,11,111 and ₹8,88,888 are the same width).</p>
+</header>
+<div class="grid" id="grid"></div>
+
+<script>
+const pairs = [
+  { name: '1 · Cinzel + Manrope', brand: 'Cinzel', bw: 600, ui: 'Manrope', why: 'Roman capitals for a Latin name (aurum = gold). Manrope is clean, modern and very readable for numbers.', track: '.08em' },
+  { name: '2 · Cormorant Garamond + Inter', brand: 'Cormorant Garamond', bw: 600, ui: 'Inter', why: 'An elegant, high-contrast serif, like a private bank. Inter is the most proven app font for figures.', track: '.03em' },
+  { name: '3 · Marcellus + Figtree', brand: 'Marcellus', bw: 400, ui: 'Figtree', why: 'A carved-in-stone look that is softer than Cinzel. Figtree is friendly and geometric.', track: '.06em' },
+  { name: '4 · Playfair Display + DM Sans', brand: 'Playfair Display', bw: 700, ui: 'DM Sans', why: 'A magazine-style luxury serif. DM Sans is compact, so more fits on a phone screen.', track: '.01em' },
+  { name: '5 · Sora (both)', brand: 'Sora', bw: 600, ui: 'Sora', why: 'One wide, techy sans for everything. A modern fintech feel, like CRED or Jupiter.', track: '.02em' },
+  { name: '6 · Unbounded + Manrope', brand: 'Unbounded', bw: 600, ui: 'Manrope', why: 'A bold, rounded, wide wordmark with personality. Calm Manrope for the numbers.', track: '.01em' },
+  { name: '7 · Outfit (both)', brand: 'Outfit', bw: 600, ui: 'Outfit', why: 'Simple geometric shapes that work well on glass. Light and airy.', track: '.03em' },
+  { name: '8 · Poppins (both)', brand: 'Poppins', bw: 600, ui: 'Poppins', why: 'Designed by Indian Type Foundry, so ₹ and Indian digits are first-class. Familiar and rounded.', track: '.02em' },
+];
+
+// Load every family from Google Fonts in one request.
+const fams = [...new Set(pairs.flatMap((p) => [p.brand, p.ui]))];
+document.getElementById('gf').href =
+  'https://fonts.googleapis.com/css2?' +
+  fams.map((f) => `family=${f.replace(/ /g, '+')}:wght@400;500;600;700`).join('&') +
+  '&display=swap';
+
+const card = (p) => `
+  <div class="card" style="font-family:'${p.ui}',system-ui">
+    <div class="brandbar glass">
+      <div class="mark" style="font-family:'${p.brand}'">A</div>
+      <div><div class="word" style="font-family:'${p.brand}';font-weight:${p.bw};letter-spacing:${p.track}">Aurelis</div>
+      <div class="tag">Every holding, one view</div></div>
+    </div>
+    <div class="hero glass">
+      <div class="lbl">Current value</div>
+      <div class="big">₹2,02,343</div>
+      <div class="stats">
+        <div><span class="lbl">Today</span><b class="up">+₹1,284</b></div>
+        <div><span class="lbl">Total P&amp;L</span><b class="up">+₹12,385</b></div>
+        <div><span class="lbl">Invested</span><b>₹1,89,958</b></div>
+      </div>
+    </div>
+    <div class="list">
+      <div class="row glass"><div><div class="n">Reliance Industries</div><div class="m">RELIANCE · 30 × ₹1,333 · Angel One</div></div><div class="v">₹41,562<div class="up">+3.91%</div></div></div>
+      <div class="row glass"><div><div class="n">Tata Motors</div><div class="m">TATAMOTORS · 50 × ₹720 · Groww</div></div><div class="v">₹34,410<div class="down">−6.52%</div></div></div>
+    </div>
+    <div class="digits">₹1,11,111.11<br>₹8,88,888.88</div>
+  </div>`;
+
+document.getElementById('grid').innerHTML = pairs
+  .map((p, i) => `
+    <section class="opt">
+      <h2>${p.name}</h2>
+      <p class="why">${p.why}</p>
+      <div class="checks" id="c${i}"><span>checking…</span></div>
+      ${card(p)}
+    </section>`)
+  .join('');
+
+// Live checks: does the font draw ₹ itself (or fall back to another font),
+// and are its digits all the same width with tabular figures on?
+const ctx = document.createElement('canvas').getContext('2d');
+const width = (text, font) => ((ctx.font = font), ctx.measureText(text).width);
+function hasGlyph(family, ch) {
+  const a = width(ch, `40px "${family}", monospace`);
+  const b = width(ch, `40px "${family}", serif`);
+  return Math.abs(a - b) < 0.01;
+}
+function tabular(family) {
+  const el = document.createElement('span');
+  el.style.cssText = `position:absolute;visibility:hidden;font:40px "${family}";font-variant-numeric:tabular-nums`;
+  document.body.appendChild(el);
+  const ws = ['1111', '8888', '0000'].map((t) => ((el.textContent = t), el.getBoundingClientRect().width));
+  el.remove();
+  return Math.max(...ws) - Math.min(...ws) < 0.5;
+}
+
+document.fonts.ready.then(async () => {
+  await Promise.all(fams.flatMap((f) => [document.fonts.load(`400 40px "${f}"`, '₹1A'), document.fonts.load(`600 40px "${f}"`, '₹1A')]));
+  const results = {};
+  pairs.forEach((p, i) => {
+    const rupee = hasGlyph(p.ui, '₹');
+    const tab = tabular(p.ui);
+    results[p.name] = { ui: p.ui, rupee, tabular: tab };
+    document.getElementById(`c${i}`).innerHTML =
+      `<span class="${rupee ? 'ok' : 'bad'}">${rupee ? '✓ Own ₹ sign' : '✗ No ₹ (borrows one)'}</span>` +
+      `<span class="${tab ? 'ok' : 'bad'}">${tab ? '✓ Digits line up' : '✗ Digits uneven'}</span>`;
+  });
+  window.fontResults = results;
+});
+</script>
+</body>
+</html>
