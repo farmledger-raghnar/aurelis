@@ -12,7 +12,7 @@ import {
 import { findOrCreateSheet, forgetSheet, readAll, saveMoneyMonth, saveSnapshot, sheetUrl } from './sheets.js';
 import { shape, thisMonth } from './money.js';
 import { cachedPrices, loadPrices } from './prices.js';
-import { isMarketDayIST, summarise, todayIST, valueHolding } from './calc.js';
+import { isMarketDayIST, numbersHidden, setNumbersHidden, summarise, todayIST, valueHolding } from './calc.js';
 import PortfolioView from './PortfolioView.jsx';
 import WatchlistView from './WatchlistView.jsx';
 import HistoryView from './HistoryView.jsx';
@@ -41,6 +41,11 @@ export default function App() {
   const [error, setError] = useState('');
   const [needsSignIn, setNeedsSignIn] = useState(!hasValidToken());
   const [menuOpen, setMenuOpen] = useState(false);
+  const [hide, setHide] = useState(numbersHidden);
+  const toggleHide = () => {
+    setNumbersHidden(!hide);
+    setHide(!hide);
+  };
   const loading = useRef(false);
 
   useEffect(() => {
@@ -171,6 +176,15 @@ export default function App() {
           </div>
         </div>
         <div className="row">
+          <button
+            className={`icon ${hide ? 'eye-on' : ''}`}
+            onClick={toggleHide}
+            aria-pressed={hide}
+            aria-label={hide ? 'Show numbers' : 'Hide numbers'}
+            title={hide ? 'Show numbers' : 'Hide numbers'}
+          >
+            <EyeIcon off={hide} />
+          </button>
           <button className="icon" onClick={() => refresh({ force: true })} disabled={busy} aria-label="Refresh prices">
             <span className={busy ? 'spin' : ''}>↻</span>
           </button>
@@ -291,6 +305,16 @@ function ago(t) {
   if (mins < 60) return `${mins} min ago`;
   const d = new Date(t);
   return d.toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+}
+
+function EyeIcon({ off }) {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
+      <circle cx="12" cy="12" r="3" />
+      {off && <path d="M4 4l16 16" />}
+    </svg>
+  );
 }
 
 export function Logo({ size = 32, className = '' }) {

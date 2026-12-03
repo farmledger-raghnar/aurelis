@@ -112,15 +112,38 @@ export function valueWatch(w, prices) {
 const inr0 = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
 const inr2 = new Intl.NumberFormat('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-export const money = (n, dp = 0) => (n === null || n === undefined || Number.isNaN(n) ? '—' : `₹${(dp ? inr2 : inr0).format(n)}`);
+// Hide numbers: when on, every ₹ amount and unit count shows as dots (for showing the app to someone).
+// Percentages stay visible. The choice is remembered on this device.
+const HIDE_KEY = 'portfolio.hideNumbers';
+let hidden = (() => {
+  try {
+    return localStorage.getItem(HIDE_KEY) === '1';
+  } catch {
+    return false;
+  }
+})();
+export const numbersHidden = () => hidden;
+export function setNumbersHidden(on) {
+  hidden = Boolean(on);
+  try {
+    localStorage.setItem(HIDE_KEY, hidden ? '1' : '0');
+  } catch {
+    /* private mode: just don't remember it */
+  }
+}
+const MASK = '••••';
+
+export const money = (n, dp = 0) =>
+  n === null || n === undefined || Number.isNaN(n) ? '—' : hidden ? `₹${MASK}` : `₹${(dp ? inr2 : inr0).format(n)}`;
 export const signedMoney = (n, dp = 0) =>
   n === null || n === undefined ? '—' : `${n > 0 ? '+' : n < 0 ? '−' : ''}${money(Math.abs(n), dp)}`;
 export const pct = (n) => (n === null || n === undefined || Number.isNaN(n) ? '—' : `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n).toFixed(2)}%`);
-export const units = (n) => new Intl.NumberFormat('en-IN', { maximumFractionDigits: 4 }).format(n);
+export const units = (n) => (hidden ? '••' : new Intl.NumberFormat('en-IN', { maximumFractionDigits: 4 }).format(n));
 export const tone = (n) => (n > 0 ? 'up' : n < 0 ? 'down' : 'flat');
 
 // Short ₹ amounts for chart axes: ₹4.2L, ₹1.1Cr
 export function shortMoney(n) {
+  if (hidden) return `₹${MASK}`;
   const a = Math.abs(n);
   const s = a >= 1e7 ? `${(a / 1e7).toFixed(2)}Cr` : a >= 1e5 ? `${(a / 1e5).toFixed(1)}L` : a >= 1e3 ? `${(a / 1e3).toFixed(1)}K` : a.toFixed(0);
   return `${n < 0 ? '−' : ''}₹${s}`;
