@@ -3,6 +3,8 @@
 //   Holdings  - what you own, one row per purchase lot, any broker
 //   Watchlist - stocks/ETFs/funds you're following
 //   History   - one row per trading day: invested vs value (for the chart)
+//   Money     - money you have (banks, cash at home, FD/RD, lent, other) and debts you owe
+//   Money History - one row per month: money you have vs debts (for the Money chart)
 //   Prices    - GOOGLEFINANCE formulas the app adds; Google fills in the prices
 //   _Meta     - app settings (don't edit)
 import { getToken } from './google.js';
@@ -18,6 +20,8 @@ export const TABS = {
   holdings: 'Holdings',
   watchlist: 'Watchlist',
   history: 'History',
+  money: 'Money',
+  moneyHistory: 'Money History',
   prices: 'Prices',
   meta: '_Meta',
 };
@@ -34,8 +38,14 @@ export const HISTORY_HEADERS = [
   'date', 'invested', 'value', 'day_change', 'stock_value', 'etf_value', 'mf_value', 'updated_at',
 ];
 export const PRICE_HEADERS = ['key', 'price', 'prev_close', 'name'];
+// side: 'have' or 'owe'. kind (for 'have'): bank, cash, fd, lent, other.
+export const MONEY_HEADERS = [
+  'id', 'side', 'kind', 'name', 'note', 'amount', 'as_of', 'rate', 'maturity',
+  'created_at', 'updated_at', 'is_deleted',
+];
+export const MONEY_HISTORY_HEADERS = ['month', 'have', 'owe', 'updated_at'];
 
-const TAB_IDS = { Holdings: 101, Watchlist: 102, History: 103, Prices: 104, _Meta: 105 };
+const TAB_IDS = { Holdings: 101, Watchlist: 102, History: 103, Prices: 104, _Meta: 105, Money: 106, 'Money History': 107 };
 
 // ---- Low-level calls --------------------------------------------------------
 
@@ -104,6 +114,7 @@ export async function findOrCreateSheet(user) {
       const meta = await readMeta(remembered);
       if (meta.template === TEMPLATE_NAME) {
         await renameIfOld(remembered);
+        await setUpSheet(remembered); // adds tabs that newer versions of the app need
         return remembered;
       }
     } catch (err) {
@@ -170,7 +181,7 @@ async function setUpSheet(id, user) {
     }
   }
   const present = new Map(info.sheets.map((s) => [s.properties.title, s.properties.sheetId]));
-  const allOrder = [TABS.holdings, TABS.watchlist, TABS.history, TABS.prices, TABS.meta];
+  const allOrder = [TABS.holdings, TABS.watchlist, TABS.history, TABS.money, TABS.moneyHistory, TABS.prices, TABS.meta];
   const order = allOrder.filter((t) => !present.has(t));
   if (!order.length) return;
   // Google's default empty tab ("Sheet1"), removed once ours exist.
@@ -194,6 +205,8 @@ async function setUpSheet(id, user) {
     [TABS.holdings]: HOLDING_HEADERS,
     [TABS.watchlist]: WATCH_HEADERS,
     [TABS.history]: HISTORY_HEADERS,
+    [TABS.money]: MONEY_HEADERS,
+    [TABS.moneyHistory]: MONEY_HISTORY_HEADERS,
     [TABS.prices]: PRICE_HEADERS,
     [TABS.meta]: ['key', 'value'],
   };
@@ -207,7 +220,7 @@ async function setUpSheet(id, user) {
             properties: {
               sheetId: TAB_IDS[title],
               title,
-              index: allOrder.indexOf(title),
+              index: Math.min(allOrder.indexOf(title), present.size),
               gridProperties: { frozenRowCount: 1 },
               tabColor: title === TABS.meta || title === TABS.prices ? { red: 0.6, green: 0.6, blue: 0.6 } : undefined,
             },
@@ -265,11 +278,13 @@ async function readRecords(id, tab) {
 
 const isDeleted = (r) => String(r.is_deleted).toUpperCase() === 'TRUE';
 
-// Holdings, watchlist and history in one request.
+// Holdings, watchlist, history and money in one request.
 export async function readAll(id) {
-  const ranges = [TABS.holdings, TABS.watchlist, TABS.history].map((t) => `ranges=${range(t, 'A1:Z')}`).join('&');
+  const ranges = [TABS.holdings, TABS.watchlist, TABS.history, TABS.money, TABS.moneyHistory]
+    .map((t) => `ranges=${range(t, 'A1:Z')}`)
+    .join('&');
   const data = await api(id, `/values:batchGet?${ranges}&valueRenderOption=UNFORMATTED_VALUE`);
-  const [holdings, watchlist, history] = data.valueRanges.map((vr) => {
+  const [holdings, watchlist, history, money, moneyHistory] = data.valueRanges.map((vr) => {
     const [headers = [], ...rows] = vr.values || [];
     return rows.map((row) => Object.fromEntries(headers.map((h, i) => [String(h).trim(), row[i] ?? ''])));
   });
@@ -277,10 +292,12 @@ export async function readAll(id) {
     holdings: holdings.filter((r) => r.id && !isDeleted(r)),
     watchlist: watchlist.filter((r) => r.id && !isDeleted(r)),
     history: history.filter((r) => r.date),
+    money: money.filter((r) => r.id && !isDeleted(r)),
+    moneyHistory: moneyHistory.filter((r) => r.month),
   };
 }
 
-const HEADERS_OF = { [TABS.holdings]: HOLDING_HEADERS, [TABS.watchlist]: WATCH_HEADERS };
+const HEADERS_OF = { [TABS.holdings]: HOLDING_HEADERS, [TABS.watchlist]: WATCH_HEADERS, [TABS.money]: MONEY_HEADERS };
 
 export async function addRecord(id, tab, record) {
   const now = new Date().toISOString();
@@ -373,4 +390,23 @@ export function newId() {
     .join('')
     .toUpperCase();
   return `${time}${random}`;
+}
+
+// ---- Money History tab ------------------------------------------------------
+
+// One row per month (YYYY-MM). Rewritten during the month, so the row keeps the
+// month-end position: the last numbers seen before the month changed.
+export async function saveMoneyMonth(id, snap) {
+  const col = await api(id, `/values/${range(TABS.moneyHistory, 'A:A')}`);
+  const index = (col.values || []).findIndex((r, i) => i > 0 && String(r[0]) === snap.month);
+  const row = [toRow(MONEY_HISTORY_HEADERS, { ...snap, updated_at: new Date().toISOString() })];
+  if (index > 0) {
+    const n = index + 1;
+    await api(id, `/values/${range(TABS.moneyHistory, `A${n}:D${n}`)}?valueInputOption=RAW`, { method: 'PUT', body: { values: row } });
+  } else {
+    await api(id, `/values/${range(TABS.moneyHistory, 'A1')}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`, {
+      method: 'POST',
+      body: { values: row },
+    });
+  }
 }

@@ -9,12 +9,14 @@ import {
   signIn,
   signOut,
 } from './google.js';
-import { findOrCreateSheet, forgetSheet, readAll, saveSnapshot, sheetUrl } from './sheets.js';
+import { findOrCreateSheet, forgetSheet, readAll, saveMoneyMonth, saveSnapshot, sheetUrl } from './sheets.js';
+import { shape, thisMonth } from './money.js';
 import { cachedPrices, loadPrices } from './prices.js';
 import { isMarketDayIST, summarise, todayIST, valueHolding } from './calc.js';
 import PortfolioView from './PortfolioView.jsx';
 import WatchlistView from './WatchlistView.jsx';
 import HistoryView from './HistoryView.jsx';
+import MoneyView from './MoneyView.jsx';
 
 const DATA_CACHE_KEY = 'portfolio.data';
 const SNAPSHOT_KEY = 'portfolio.lastSnapshot';
@@ -68,6 +70,7 @@ export default function App() {
         if (!sheetId) setSheetId(id);
         const rows = await readAll(id);
         setData(rows);
+        await maybeSaveMoneyMonth(id, rows).catch(() => {});
         localStorage.setItem(DATA_CACHE_KEY, JSON.stringify(rows));
         const q = await loadPrices(id, [...rows.holdings, ...rows.watchlist], { force });
         setQuotes(q);
@@ -221,6 +224,8 @@ export default function App() {
           <PortfolioView {...context} />
         ) : tab === 'watchlist' ? (
           <WatchlistView {...context} />
+        ) : tab === 'money' ? (
+          <MoneyView {...context} />
         ) : (
           <HistoryView {...context} />
         )}
@@ -231,6 +236,7 @@ export default function App() {
         {[
           ['portfolio', 'Portfolio', '◔'],
           ['watchlist', 'Watchlist', '☆'],
+          ['money', 'Money', '₹'],
           ['history', 'History', '∿'],
         ].map(([key, label, icon]) => (
           <button key={key} className={tab === key ? 'active' : ''} onClick={() => setTab(key)} aria-current={tab === key}>
@@ -263,6 +269,20 @@ async function maybeSnapshot(id, rows, prices) {
     mf_value: Math.round((s.byKind.mf || 0) * 100) / 100,
   });
   localStorage.setItem(SNAPSHOT_KEY, String(Date.now()));
+}
+
+// Keeps this month's row in the Money History tab up to date, writing only when
+// the totals changed, so the row left behind is the month-end position.
+async function maybeSaveMoneyMonth(id, rows) {
+  const m = shape(rows.money || []);
+  if (!m.have.length && !m.owe.length) return;
+  const month = thisMonth();
+  const saved = (rows.moneyHistory || []).find((r) => String(r.month) === month);
+  const have = Math.round(m.haveTotal * 100) / 100;
+  const owe = Math.round(m.oweTotal * 100) / 100;
+  if (saved && Number(saved.have) === have && Number(saved.owe) === owe) return;
+  await saveMoneyMonth(id, { month, have, owe });
+  rows.moneyHistory = [...(rows.moneyHistory || []).filter((r) => String(r.month) !== month), { month, have, owe }];
 }
 
 function ago(t) {

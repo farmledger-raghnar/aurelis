@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aurelis · Money page mock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #021610; color: #effaf5; font-family: Manrope, system-ui, sans-serif; font-feature-settings: 'tnum' 1; }
+  header.page { max-width: 1200px; margin: 0 auto; padding: 28px 24px 0; }
+  header.page h1 { font-family: Cinzel, serif; letter-spacing: .06em; margin: 0 0 6px; color: #e9d29a; font-size: 1.5rem; }
+  header.page p { margin: 0; color: #a6c9bc; max-width: 820px; line-height: 1.5; }
+  .phones { display: flex; flex-wrap: wrap; gap: 36px; justify-content: center; padding: 28px 24px 48px; }
+  .cap { text-align: center; color: #a6c9bc; font-size: .85rem; margin-bottom: 10px; }
+
+  /* ---- phone + Emerald Vault ---- */
+  .phone {
+    --glass: rgba(190,255,225,.075); --line: rgba(190,255,225,.18); --hi: rgba(220,255,240,.2);
+    --muted: #a6c9bc; --gold: #e9d29a; --mint: #9ff0cf; --up: #8ff0b5; --down: #ff9a8c;
+    position: relative; width: 360px; height: 760px; border-radius: 46px; overflow: hidden; border: 9px solid #0d1512;
+    box-shadow: 0 30px 70px rgba(0,0,0,.6); font-size: 14px;
+    background:
+      radial-gradient(60% 40% at 90% 0%, rgba(95,209,165,.42), transparent 70%),
+      radial-gradient(60% 45% at 0% 55%, rgba(233,210,154,.22), transparent 70%),
+      radial-gradient(60% 40% at 85% 100%, rgba(20,120,110,.45), transparent 70%), #04231c;
+  }
+  .scroll { position: absolute; inset: 0; overflow-y: auto; padding-bottom: 110px; scrollbar-width: none; }
+  .scroll::-webkit-scrollbar { display: none; }
+  .glass { background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%); box-shadow: inset 0 1px 0 var(--hi), 0 10px 28px rgba(0,18,13,.45); }
+  .status { display: flex; justify-content: space-between; padding: 12px 24px 0; font-size: 12px; font-weight: 700; opacity: .85; }
+  .top { position: sticky; top: 0; z-index: 3; padding: 8px 12px 0; }
+  .top-in { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px 8px 12px; border-radius: 20px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand img { width: 32px; height: 32px; border-radius: 23%; display: block; }
+  .word { font-family: Cinzel, serif; font-weight: 600; letter-spacing: .1em; color: var(--gold); font-size: 16px; }
+  .sub { font-size: 11px; color: var(--muted); }
+  .icons { display: flex; gap: 16px; color: var(--muted); font-size: 18px; padding-right: 6px; }
+
+  .content { padding: 12px 14px 0; display: flex; flex-direction: column; gap: 12px; }
+  .card { border-radius: 24px; padding: 16px; }
+  .lbl { font-size: 12px; color: var(--muted); }
+  .big { font-size: 30px; font-weight: 800; letter-spacing: -.01em; margin: 2px 0 2px; }
+  .note { font-size: 11.5px; color: var(--muted); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .two .card { padding: 14px; }
+  .mid { font-size: 20px; font-weight: 800; margin-top: 2px; }
+  .down { color: var(--down); } .up { color: var(--up); }
+
+  .split { display: flex; height: 8px; gap: 2px; border-radius: 4px; overflow: hidden; margin: 14px 0 8px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 11px; color: var(--muted); }
+  .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+  .c-bank { background: #4c9ad6; } .c-cash { background: #d08a3c; } .c-fd { background: #a07ee0; } .c-lent { background: #3bb08b; } .c-other { background: #8a9aa3; }
+
+  .sec { display: flex; justify-content: space-between; align-items: baseline; margin: 6px 4px -2px; }
+  .sec h2 { margin: 0; font-size: 15px; font-weight: 800; }
+  .sec span { font-size: 13px; font-weight: 700; }
+  .group { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 4px 6px -4px; display: flex; align-items: center; gap: 6px; }
+  .group i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  .row { display: flex; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 18px; }
+  .row .name { font-weight: 700; font-size: 14px; }
+  .row .desc { font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+  .row .amt { text-align: right; font-weight: 800; font-size: 14.5px; white-space: nowrap; }
+  .row .amt div { font-size: 10.5px; font-weight: 500; color: var(--muted); margin-top: 3px; }
+  .row.debt { border-color: rgba(255,154,140,.28); }
+  .stale { color: #f0c07a !important; }
+
+  .trend .bars { display: flex; align-items: flex-end; gap: 10px; height: 120px; margin: 12px 0 6px; padding: 0 2px; }
+  .trend .m { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .trend .pair { display: flex; align-items: flex-end; gap: 3px; height: 100px; }
+  .trend .b { width: 12px; border-radius: 4px 4px 0 0; }
+  .trend .b.cash { background: #3bb08b; } .trend .b.debt { background: #d08a3c; }
+  .trend .mlab { font-size: 10px; color: var(--muted); }
+  .trend .key { display: flex; gap: 14px; font-size: 11px; color: var(--muted); }
+  .trend .key i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+  .fabs { position: absolute; right: 14px; bottom: 96px; display: flex; gap: 8px; z-index: 4; }
+  .fab { padding: 11px 15px; border-radius: 999px; font-weight: 800; font-size: 13px; box-shadow: 0 10px 26px rgba(0,0,0,.45); }
+  .fab.gold { background: linear-gradient(135deg,#f6e4b4,#d9b96e); color: #1d1806; }
+  .fab.debt { background: rgba(60,20,18,.75); color: #ffc2b8; border: 1px solid rgba(255,154,140,.45); backdrop-filter: blur(14px); }
+  .tabs { position: absolute; left: 12px; right: 12px; bottom: 14px; z-index: 4; display: flex; padding: 6px; border-radius: 24px; }
+  .tab { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 1px; font-size: 10.5px; color: var(--muted); padding: 6px 2px; border-radius: 18px; }
+  .tab span { font-size: 16px; line-height: 1.2; }
+  .tab.on { color: #effaf5; background: rgba(159,240,207,.16); font-weight: 700; }
+  .tab .new { position: absolute; }
+
+  /* ---- add sheet (second phone) ---- */
+  .dim { position: absolute; inset: 0; background: rgba(0,12,9,.55); backdrop-filter: blur(3px); z-index: 5; }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; background: rgba(10,48,39,.9); backdrop-filter: blur(28px);
+           border: 1px solid var(--line); border-radius: 26px 26px 0 0; padding: 16px 16px 26px; box-shadow: inset 0 1px 0 var(--hi); }
+  .sheet h3 { margin: 0 0 12px; font-size: 17px; display: flex; justify-content: space-between; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; background: rgba(0,20,15,.45); border: 1px solid var(--line); border-radius: 14px; padding: 3px; margin-bottom: 12px; }
+  .seg div { text-align: center; padding: 9px; border-radius: 11px; color: var(--muted); font-weight: 600; font-size: 13px; }
+  .seg .on { background: rgba(159,240,207,.16); color: #effaf5; font-weight: 800; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; }
+  .chip { padding: 7px 12px; border-radius: 999px; font-size: 12px; color: var(--muted); border: 1px solid var(--line); background: var(--glass); }
+  .chip.on { background: var(--mint); color: #04231c; border-color: transparent; font-weight: 800; }
+  .field { margin-bottom: 11px; }
+  .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+  .input { border: 1px solid var(--line); background: rgba(0,20,15,.45); border-radius: 12px; padding: 11px 12px; font-size: 14.5px; min-height: 44px; }
+  .input.ph { color: #7fa496; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .save { margin-top: 6px; display: flex; justify-content: flex-end; }
+  .save div { padding: 11px 26px; border-radius: 14px; background: linear-gradient(135deg,#f6e4b4,#d9b96e); color: #1d1806; font-weight: 800; }
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>Aurelis · Money page (mock)</h1>
+  <p>A new <b>Money</b> tab next to Portfolio. On the left is the page itself; scroll inside the phone to see all of it. On the right is the form you'd use to add an entry.
+  Investments stay on the Portfolio tab and are not mixed in here. The amounts are samples.</p>
+</header>
+
+<div class="phones">
+  <!-- ============ Phone 1: the Money page ============ -->
+  <div>
+    <div class="cap">Money tab</div>
+    <div class="phone">
+      <div class="scroll">
+        <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="top"><div class="top-in glass">
+          <div class="brand"><img src="/favicon.svg" alt="" /><div><div class="word">AURELIS</div><div class="sub">Money · updated by you</div></div></div>
+          <div class="icons"><span>⋮</span></div>
+        </div></div>
+
+        <div class="content">
+          <!-- Money available -->
+          <div class="card glass">
+            <div class="lbl">Money I have</div>
+            <div class="big">₹4,86,500</div>
+            <div class="note">Across 7 places · banks, home, deposits, lent and other</div>
+            <div class="split">
+              <span class="c-bank" style="width:43%"></span><span class="c-cash" style="width:9%"></span>
+              <span class="c-fd" style="width:31%"></span><span class="c-lent" style="width:12%"></span><span class="c-other" style="width:5%"></span>
+            </div>
+            <div class="legend">
+              <span><i class="c-bank"></i>Banks ₹2,10,000</span><span><i class="c-cash"></i>Home ₹42,500</span>
+              <span><i class="c-fd"></i>FD/RD ₹1,50,000</span><span><i class="c-lent"></i>Lent ₹60,000</span><span><i class="c-other"></i>Other ₹24,000</span>
+            </div>
+          </div>
+
+          <!-- Debts + after-debts -->
+          <div class="two">
+            <div class="card glass">
+              <div class="lbl">Debts I owe</div>
+              <div class="mid down">₹1,38,000</div>
+              <div class="note">3 debts to clear</div>
+            </div>
+            <div class="card glass">
+              <div class="lbl">Left after debts</div>
+              <div class="mid">₹3,48,500</div>
+              <div class="note">Money I have − debts</div>
+            </div>
+          </div>
+
+          <!-- Where my money is -->
+          <div class="sec"><h2>Where my money is</h2><span>₹4,86,500</span></div>
+
+          <div class="group"><i class="c-bank"></i>Bank accounts</div>
+          <div class="row glass"><div><div class="name">SBI Savings</div><div class="desc">Salary account, daily use</div></div><div class="amt">₹1,35,000<div>updated 2 days ago</div></div></div>
+          <div class="row glass"><div><div class="name">HDFC Savings</div><div class="desc">Emergency fund, don't touch</div></div><div class="amt">₹75,000<div>updated 2 days ago</div></div></div>
+
+          <div class="group"><i class="c-cash"></i>Cash at home</div>
+          <div class="row glass"><div><div class="name">Home locker</div><div class="desc">For farm wages and urgent needs</div></div><div class="amt">₹38,000<div class="stale">updated 41 days ago</div></div></div>
+          <div class="row glass"><div><div class="name">Wallet</div><div class="desc">Day-to-day cash</div></div><div class="amt">₹4,500<div>updated today</div></div></div>
+
+          <div class="group"><i class="c-fd"></i>Fixed deposits / RD</div>
+          <div class="row glass"><div><div class="name">SBI FD</div><div class="desc">7.1% · matures 14 Mar 2027</div></div><div class="amt">₹1,50,000<div>updated 2 days ago</div></div></div>
+
+          <div class="group"><i class="c-lent"></i>Money I lent</div>
+          <div class="row glass"><div><div class="name">Ravi (cousin)</div><div class="desc">For tractor repair, to return by Jan</div></div><div class="amt">₹60,000<div>lent 12 Oct 2026</div></div></div>
+
+          <div class="group"><i class="c-other"></i>Other</div>
+          <div class="row glass"><div><div class="name">Chit fund</div><div class="desc">Village chit, paid so far</div></div><div class="amt">₹24,000<div>updated 9 days ago</div></div></div>
+
+          <!-- Debts -->
+          <div class="sec" style="margin-top:10px"><h2>Debts to clear</h2><span class="down">₹1,38,000</span></div>
+          <div class="row glass debt"><div><div class="name">Credit card (ICICI)</div><div class="desc">November bill, pay before 18 Dec</div></div><div class="amt down">₹28,000<div>updated today</div></div></div>
+          <div class="row glass debt"><div><div class="name">Borrowed from Suresh</div><div class="desc">For carrot seed and fertiliser, return after harvest</div></div><div class="amt down">₹50,000<div>since 2 Sep 2026</div></div></div>
+          <div class="row glass debt"><div><div class="name">Gold loan</div><div class="desc">Muthoot branch, about ₹1,200 interest a month</div></div><div class="amt down">₹60,000<div>updated 5 days ago</div></div></div>
+
+          <!-- Monthly trend -->
+          <div class="card glass trend">
+            <div class="lbl">Month-end, last 6 months</div>
+            <div class="bars">
+              <div class="m"><div class="pair"><div class="b cash" style="height:62%"></div><div class="b debt" style="height:44%"></div></div><div class="mlab">Jul</div></div>
+              <div class="m"><div class="pair"><div class="b cash" style="height:58%"></div><div class="b debt" style="height:52%"></div></div><div class="mlab">Aug</div></div>
+              <div class="m"><div class="pair"><div class="b cash" style="height:66%"></div><div class="b debt" style="height:50%"></div></div><div class="mlab">Sep</div></div>
+              <div class="m"><div class="pair"><div class="b cash" style="height:74%"></div><div class="b debt" style="height:41%"></div></div><div class="mlab">Oct</div></div>
+              <div class="m"><div class="pair"><div class="b cash" style="height:82%"></div><div class="b debt" style="height:33%"></div></div><div class="mlab">Nov</div></div>
+              <div class="m"><div class="pair"><div class="b cash" style="height:92%"></div><div class="b debt" style="height:27%"></div></div><div class="mlab">Dec</div></div>
+            </div>
+            <div class="key"><span><i class="c-lent"></i>Money I have</span><span><i class="c-cash"></i>Debts</span></div>
+            <div class="note" style="margin-top:6px">Debts down ₹62,000 since July. Saved automatically at each month's end.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fabs"><div class="fab debt">+ Debt</div><div class="fab gold">+ Money</div></div>
+      <div class="tabs glass">
+        <div class="tab"><span>◔</span>Portfolio</div>
+        <div class="tab"><span>☆</span>Watchlist</div>
+        <div class="tab on"><span>₹</span>Money</div>
+        <div class="tab"><span>∿</span>History</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Phone 2: adding an entry ============ -->
+  <div>
+    <div class="cap">Tapping "+ Money" (or "+ Debt")</div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="top"><div class="top-in glass">
+        <div class="brand"><img src="/favicon.svg" alt="" /><div><div class="word">AURELIS</div><div class="sub">Money</div></div></div>
+        <div class="icons"><span>⋮</span></div>
+      </div></div>
+      <div class="dim"></div>
+      <div class="sheet">
+        <h3>Add to Money <span style="color:#a6c9bc">✕</span></h3>
+        <div class="seg"><div class="on">Money I have</div><div>Debt I owe</div></div>
+        <div class="field"><label>Where is it?</label>
+          <div class="chips"><span class="chip">Bank account</span><span class="chip on">Cash at home</span><span class="chip">FD / RD</span><span class="chip">Lent to someone</span><span class="chip">Other</span></div>
+        </div>
+        <div class="field"><label>Name</label><div class="input">Home locker</div></div>
+        <div class="field"><label>Short note</label><div class="input">For farm wages and urgent needs</div></div>
+        <div class="grid2">
+          <div class="field"><label>Amount (₹)</label><div class="input">38,000</div></div>
+          <div class="field"><label>As on</label><div class="input">03-12-2026</div></div>
+        </div>
+        <div class="note" style="margin:-2px 0 10px">For an FD you also get interest % and maturity date. For "Lent to someone" the name is the person.</div>
+        <div class="save"><div>Save</div></div>
+      </div>
+      <div class="tabs glass" style="z-index:2">
+        <div class="tab"><span>◔</span>Portfolio</div><div class="tab"><span>☆</span>Watchlist</div><div class="tab on"><span>₹</span>Money</div><div class="tab"><span>∿</span>History</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -251,3 +251,34 @@ table.mini tr:last-child td { border-bottom: none; }
 }
 
 .wordmark-big { font-size: 2.25rem; letter-spacing: 0.16em; color: var(--gold); margin-top: 4px; }
+
+/* ---- Money tab ---- */
+.seg.k-bank, .dot.k-bank { background: #4c9ad6; }
+.seg.k-cash, .dot.k-cash { background: #d08a3c; }
+.seg.k-fd, .dot.k-fd { background: #a07ee0; }
+.seg.k-lent, .dot.k-lent { background: #3bb08b; }
+.seg.k-other, .dot.k-other { background: #5f7fe0; }
+.card.compact { padding: 14px; }
+.mid-number { font-size: 1.375rem; font-weight: 800; font-variant-numeric: tabular-nums; margin: 2px 0; }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; margin: 6px 4px -2px; }
+.section-head h2 { margin: 0; font-size: 1rem; font-weight: 800; }
+.group-label { display: flex; align-items: center; gap: 6px; font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 4px 6px 0; }
+.group-label .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; }
+.item.debt { border-color: rgba(255, 154, 140, 0.3); }
+.stale { color: #f0c07a; }
+.field-label { font-size: 0.8125rem; color: var(--muted); }
+.chips.wrap { flex-wrap: wrap; overflow: visible; }
+.fab-pair { position: fixed; right: max(16px, calc(50vw - 364px)); bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 9; display: flex; gap: 8px; }
+.fab-pair button { border-radius: 999px; padding: 12px 18px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45); font-weight: 800; }
+.fab-pair .fab-debt { background: rgba(60, 20, 18, 0.8); color: #ffc2b8; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.month-chart { width: 100%; height: auto; display: block; margin: 8px 0 4px; }
+.month-chart .baseline { stroke: var(--glass-line); }
+.month-chart .bar.have { fill: var(--value); }
+.month-chart .bar.owe { fill: var(--invested); }
+.month-chart .axis { fill: var(--muted); font-size: 11px; font-family: inherit; }
+.month-chart g.picked .axis { fill: var(--text); font-weight: 700; }
+.legend .key { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.legend .key.have { background: var(--value); }
+.legend .key.owe { background: var(--invested); }
+.month-pick { color: var(--text); margin-top: 6px; }
+.tabs button span.rupee { font-size: 1.1rem; font-weight: 800; }
