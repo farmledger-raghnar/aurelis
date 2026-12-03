@@ -8,6 +8,8 @@ const ORDER = ['bank', 'cash', 'fd', 'lent', 'other'];
 
 export default function MoneyView({ sheetId, data, refresh }) {
   const [editing, setEditing] = useState(null); // null | {side} (new) | item
+  const [show, setShow] = useState('all'); // all | have | owe | left
+  const pick = (v) => setShow((s) => (s === v ? 'all' : v));
   const m = useMemo(() => shape(data.money || []), [data.money]);
   const left = m.haveTotal - m.oweTotal;
   const places = m.have.length;
@@ -44,7 +46,12 @@ export default function MoneyView({ sheetId, data, refresh }) {
         </div>
       ) : (
         <>
-          <section className="card summary" aria-label="Money I have">
+          <button
+            type="button"
+            className={`card summary tap ${show === 'have' ? 'on' : ''}`}
+            aria-pressed={show === 'have'}
+            onClick={() => pick('have')}
+          >
             <div className="muted small">Money I have</div>
             <div className="big-number">{money(m.haveTotal)}</div>
             <div className="muted small">
@@ -67,24 +74,47 @@ export default function MoneyView({ sheetId, data, refresh }) {
                 </div>
               </div>
             )}
-          </section>
+          </button>
 
           <div className="grid2">
-            <section className="card compact">
+            <button
+              type="button"
+              className={`card compact tap ${show === 'owe' ? 'on' : ''}`}
+              aria-pressed={show === 'owe'}
+              onClick={() => pick('owe')}
+            >
               <div className="muted small">Debts I owe</div>
               <div className={`mid-number ${m.oweTotal > 0 ? 'down' : ''}`}>{money(m.oweTotal)}</div>
               <div className="muted small">
                 {m.owe.length ? `${m.owe.length} debt${m.owe.length === 1 ? '' : 's'} to clear` : 'No debts listed'}
               </div>
-            </section>
-            <section className="card compact">
+            </button>
+            <button
+              type="button"
+              className={`card compact tap ${show === 'left' ? 'on' : ''}`}
+              aria-pressed={show === 'left'}
+              onClick={() => pick('left')}
+            >
               <div className="muted small">Left after debts</div>
               <div className={`mid-number ${left < 0 ? 'down' : ''}`}>{left < 0 ? `−${money(-left)}` : money(left)}</div>
               <div className="muted small">Money I have − debts</div>
-            </section>
+            </button>
           </div>
 
-          {m.have.length > 0 && (
+          {show !== 'all' && (
+            <div className="showing">
+              <span className="muted small">
+                Showing {{ have: 'money I have', owe: 'debts I owe', left: 'how "left after debts" adds up' }[show]}
+              </span>
+              <button type="button" className="small ghost" onClick={() => setShow('all')}>
+                Show all
+              </button>
+            </div>
+          )}
+
+          {show === 'left' && <LeftBreakdown m={m} left={left} />}
+
+          {(show === 'all' || show === 'have') && m.have.length > 0 && (
             <>
               <div className="section-head">
                 <h2>Where my money is</h2>
@@ -111,6 +141,8 @@ export default function MoneyView({ sheetId, data, refresh }) {
             </>
           )}
 
+          {(show === 'all' || show === 'owe') && (
+          <>
           <div className="section-head">
             <h2>Debts to clear</h2>
             <span className={`num ${m.oweTotal > 0 ? 'down' : ''}`}>{money(m.oweTotal)}</span>
@@ -128,8 +160,10 @@ export default function MoneyView({ sheetId, data, refresh }) {
           ) : (
             <p className="muted small">No debts listed. Tap "+ Debt" to add one.</p>
           )}
+          </>
+          )}
 
-          {months.length > 0 && <MonthChart months={months} />}
+          {show === 'all' && months.length > 0 && <MonthChart months={months} />}
         </>
       )}
 
@@ -157,6 +191,48 @@ export default function MoneyView({ sheetId, data, refresh }) {
         />
       )}
     </div>
+  );
+}
+
+// Money I have, group by group, minus each debt, down to what's left.
+function LeftBreakdown({ m, left }) {
+  return (
+    <section className="card breakdown" aria-label="How left after debts adds up">
+      <table className="mini full">
+        <tbody>
+          {ORDER.filter((k) => m.byKind[k] > 0).map((k) => (
+            <tr key={k}>
+              <td>
+                <i className={`dot k-${k}`} /> {GROUP_LABEL[k]}
+              </td>
+              <td className="num">{money(m.byKind[k])}</td>
+            </tr>
+          ))}
+          <tr className="subtotal">
+            <td>Money I have</td>
+            <td className="num">{money(m.haveTotal)}</td>
+          </tr>
+          {[...m.owe]
+            .sort((a, b) => b.amount - a.amount)
+            .map((i) => (
+              <tr key={i.id}>
+                <td>{i.name}</td>
+                <td className="num down">−{money(i.amount)}</td>
+              </tr>
+            ))}
+          {!m.owe.length && (
+            <tr>
+              <td className="muted">No debts listed</td>
+              <td className="num muted">{money(0)}</td>
+            </tr>
+          )}
+          <tr className="total">
+            <td>Left after debts</td>
+            <td className={`num ${left < 0 ? 'down' : ''}`}>{left < 0 ? `−${money(-left)}` : money(left)}</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
   );
 }
 

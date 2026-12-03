@@ -282,3 +282,12 @@ table.mini tr:last-child td { border-bottom: none; }
 .legend .key.owe { background: var(--invested); }
 .month-pick { color: var(--text); margin-top: 6px; }
 .tabs button span.rupee { font-size: 1.1rem; font-weight: 800; }
+
+/* Money tab: tappable summary cards act as filters */
+button.card.tap { display: block; width: 100%; text-align: left; font-size: inherit; min-height: 0; color: var(--text); }
+button.card.tap:hover { border-color: rgba(190, 255, 225, 0.32); }
+button.card.tap.on { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold), 0 10px 28px var(--shadow); }
+.showing { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: -2px 4px; }
+.breakdown tr.subtotal td { font-weight: 700; border-top: 1px solid var(--glass-line); }
+.breakdown tr.total td { font-weight: 800; font-size: 1rem; border-top: 2px solid var(--gold); padding-top: 10px; }
+.breakdown .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
